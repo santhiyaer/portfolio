@@ -1,47 +1,89 @@
 import React, { useState, useEffect } from "react";
+import { FaMapMarkerAlt, FaArrowRight } from "react-icons/fa";
+import profilePic from "../../pic.png";
+
+const ROLES = [
+  "Software Engineer",
+  "Flutter & React.js Developer",
+  "Full-Stack Web & Mobile Developer",
+];
 
 export default function Home() {
-  const texts = ["Web Developer", "MERN Stack Developer", "Data Analyst"];
   const [index, setIndex] = useState(0);
   const [fade, setFade] = useState(true);
 
   useEffect(() => {
+    let timeoutId;
     const interval = setInterval(() => {
       setFade(false);
-      setTimeout(() => {
-        setIndex((prev) => (prev + 1) % texts.length); 
-        setFade(true); 
-      }, 500);
-    }, 3000); 
-    return () => clearInterval(interval);
+      timeoutId = setTimeout(() => {
+        setIndex((prev) => (prev + 1) % ROLES.length);
+        setFade(true);
+      }, 250);
+    }, 3000);
+
+    return () => {
+      clearInterval(interval);
+      clearTimeout(timeoutId);
+    };
   }, []);
 
   return (
-    <section id="home" className="home">
+    <section id="home" className="home section-card hero-card">
       <div className="home-content">
         <div className="home-text">
+          <div className="hero-pill">
+            <span className="status-dot" aria-hidden="true" />
+            <span>Software Engineer • 1 Year Experience</span>
+          </div>
+
           <h1>
-            Hi, I'm <span className="highlight">Santhiya</span>
+            Hi, I&apos;m <span className="highlight">Santhiya K</span>
           </h1>
 
           <h2
-            key={index}
+            className="hero-role"
             style={{
               opacity: fade ? 1 : 0,
-              transition: "opacity 0.2s ease-in-out",
-              minHeight: "2rem", 
+              transition: "opacity 0.25s ease-in-out",
             }}
           >
-            {texts[index]}
+            {ROLES[index]}
           </h2>
 
-          <h4>B.E - Computer Science and Engineering</h4>
-          <br />
-          <a href="#home" className="btn">View Resume</a>
+          <p className="hero-summary">
+            Building scalable, responsive web and mobile applications with{" "}
+            <strong>Flutter</strong>, <strong>React.js</strong>,{" "}
+            <strong>Dart</strong>, <strong>Node.js</strong>, and relational
+            databases (<strong>MySQL</strong>, <strong>PostgreSQL</strong>,{" "}
+            <strong>SQLite</strong>).
+          </p>
+
+          <div className="hero-location">
+            <FaMapMarkerAlt />
+            <span>Karur, Tamil Nadu, India</span>
+          </div>
+
+          <div className="home-actions">
+            <a href="#experience" className="btn">
+              <span>View Experience</span>
+              <FaArrowRight />
+            </a>
+            <a href="#projects" className="btn btn-secondary">
+              Explore Projects
+            </a>
+            <a href="#contact" className="btn btn-ghost">
+              Contact Me
+            </a>
+          </div>
         </div>
 
         <div className="home-image">
-          <img src="https://via.placeholder.com/250" />
+          <img
+            src={profilePic}
+            alt="Santhiya K"
+            className="profile-photo"
+          />
         </div>
       </div>
     </section>

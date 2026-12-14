@@ -1,98 +1,77 @@
 import React from "react";
+import {
+  FaCode,
+  FaMobileAlt,
+  FaDatabase,
+  FaRobot,
+  FaUsers,
+} from "react-icons/fa";
 
+const SKILL_GROUPS = [
+  {
+    category: "Languages",
+    icon: <FaCode />,
+    items: ["Dart", "JavaScript", "PHP", "Java", "Python", "C"],
+  },
+  {
+    category: "Mobile & Front-End",
+    icon: <FaMobileAlt />,
+    items: ["Flutter", "React.js", "HTML5", "CSS3", "Responsive Design"],
+  },
+  {
+    category: "Back-End & Databases",
+    icon: <FaDatabase />,
+    items: ["Node.js", "MongoDB", "MySQL", "PostgreSQL", "SQLite", "PHP"],
+  },
+  {
+    category: "AI & Engineering Workflow",
+    icon: <FaRobot />,
+    items: [
+      "AI-Assisted Development (Claude)",
+      "Workflow Optimization",
+      "Git & GitHub",
+      "Vite",
+    ],
+  },
+  {
+    category: "Soft Skills",
+    icon: <FaUsers />,
+    items: [
+      "Adaptive Learning",
+      "Collaborative Leadership",
+      "Problem Solving",
+      "Empathetic Communication",
+    ],
+  },
+];
 
-const Skills = () => {
+export default function Skills() {
   return (
-    <section id="skills" className="skills-section">
-      <h2 className="section-title">Skills</h2>
-      <div className="skills-container">
-        <div className="skills-column">
-          <div className="skill">
-            <span>HTML 5, CSS</span>
-            <div className="progress-bar">
-              <div className="progress" style={{ width: "80%" }}></div>
-            </div>
-            <span className="percentage">80%</span>
-          </div>
+    <section id="skills" className="skills-section section-card">
+      <div className="section-header">
+        <span className="section-eyebrow">Technical Stack</span>
+        <h2 className="section-title">Skills &amp; Capabilities</h2>
+      </div>
 
-          <div className="skill">
-            <span>JAVASCRIPT</span>
-            <div className="progress-bar">
-              <div className="progress" style={{ width: "50%" }}></div>
+      <div className="skill-groups-grid">
+        {SKILL_GROUPS.map((group) => (
+          <div className="skill-group-card" key={group.category}>
+            <div className="skill-group-header">
+              <span className="skill-group-icon" aria-hidden="true">
+                {group.icon}
+              </span>
+              <h3>{group.category}</h3>
             </div>
-            <span className="percentage">50%</span>
-          </div>
-
-          <div className="skill">
-            <span>React</span>
-            <div className="progress-bar">
-              <div className="progress" style={{ width: "50%" }}></div>
+            <div className="skill-chips">
+              {group.items.map((item) => (
+                <span className="skill-chip" key={`${group.category}-${item}`}>
+                  {item}
+                </span>
+              ))}
             </div>
-            <span className="percentage">70%</span>
           </div>
-
-          <div className="skill">
-            <span>MongoDB</span>
-            <div className="progress-bar">
-              <div className="progress" style={{ width: "50%" }}></div>
-            </div>
-            <span className="percentage">50%</span>
-          </div>
-
-          <div className="skill">
-            <span>JAVASCRIPT</span>
-            <div className="progress-bar">
-              <div className="progress" style={{ width: "50%" }}></div>
-            </div>
-            <span className="percentage">50%</span>
-          </div>
-        </div>
-
-        <div className="skills-column">
-
-            <div className="skill">
-            <span>C</span>
-            <div className="progress-bar">
-              <div className="progress" style={{ width: "80%" }}></div>
-            </div>
-            <span className="percentage">80%</span>
-          </div>
-
-             <div className="skill">
-            <span>PYTHON</span>
-            <div className="progress-bar">
-              <div className="progress" style={{ width: "60%" }}></div>
-            </div>
-            <span className="percentage">60%</span>
-          </div>
-
-          <div className="skill">
-            <span>MYSQL</span>
-            <div className="progress-bar">
-              <div className="progress" style={{ width: "50%" }}></div>
-            </div>
-            <span className="percentage">50%</span>
-          </div>
-
-          <div className="skill">
-            <span>COMMUNICATION</span>
-            <div className="progress-bar">
-              <div className="progress" style={{ width: "80%" }}></div>
-            </div>
-            <span className="percentage">80%</span>
-          </div>
-
-          <div className="skill">
-            <span>CREATIVITY</span>
-            <div className="progress-bar">
-              <div className="progress" style={{ width: "80%" }}></div>
-            </div>
-            <span className="percentage">80%</span>
-          </div>
-        </div>
+        ))}
       </div>
     </section>
   );
-};
-
-export default Skills;
+}
